@@ -13,3 +13,7 @@ No account, API key or database is needed.
 Run `node --test` with Node 22 or later to check the example, boundaries and invalid inputs.
 
 
+
+## Design reference
+
+[Churn Predictor](https://github.com/algoarchemist/churn-predictor) informed the profile-to-risk workflow. This notebook uses a three-account comparison table with fictional observations.
