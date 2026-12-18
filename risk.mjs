@@ -1,8 +1,16 @@
 export const names = {logs_30d: 'Activity records', active_days_30d: 'Active observation days', days_since_last_log: 'Days since last activity'};
+const sha = /^[0-9a-f]{64}$/;
+const roles = ['archive','subscriptions','activity','coverage'];
+const sourceOkay = s => s?.doi === 'https://doi.org/10.6084/m9.figshare.28114247.v2' &&
+  s.release_version === 2 && typeof s.audit_id === 'string' && s.audit_id.length > 0 &&
+  typeof s.review_record === 'string' && s.review_record.length > 0 &&
+  typeof s.outcomes_observed_through_utc === 'string' &&
+  Number.isFinite(Date.parse(s.outcomes_observed_through_utc)) &&
+  s.sha256 && roles.every(role => typeof s.sha256[role] === 'string' && s.sha256[role].length === 64 && sha.test(s.sha256[role]));
 export function parseModel(raw) {
   const expected = Object.keys(names);
-  if (raw?.artifact_version !== 1 || raw.observation_days !== 30 || raw.target_days !== 90 ||
-      raw.source !== 'https://doi.org/10.6084/m9.figshare.28114247.v2' ||
+  if (raw?.artifact_version !== 2 || raw.observation_days !== 30 || raw.target_days !== 90 ||
+      !sourceOkay(raw.source) ||
       !Number.isFinite(raw.intercept) || Math.abs(raw.intercept) > 100 ||
       !Number.isInteger(raw.train_n) || !Number.isInteger(raw.test_n) ||
       raw.train_n < 30 || raw.test_n < 30 || !Array.isArray(raw.features) ||

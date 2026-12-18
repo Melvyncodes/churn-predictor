@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Renewal Notebook · SaaS churn workbench</title>
 <link rel="stylesheet" href="./workbench.css">
-<script type="module" src="./risk-ui.mjs"></script>
+<script type="module" src="./risk-ui.mjs?v=2"></script>
 <main>
 <header><p class="label">RETENTION STUDY · 01</p><h1>Renewal Notebook</h1>
 <p>If an account is still subscribed after its first 30 days, how much does its early activity tell us about churn over the next 90?</p></header>
@@ -18,7 +18,7 @@
 <section aria-labelledby="example" class="card">
 <h2 id="example">Score an example</h2>
 <form id="form"><fieldset id="panel" disabled>
-<legend>First 30 days of activity</legend>
+<legend>First 30 days of fully observed activity</legend>
 <label for="logs">Activity records</label><input id="logs" required type="number" min="0" max="1000000" step="1" value="8">
 <label for="days">Active observation days</label><input id="days" required type="number" min="0" max="30" step="1" value="5">
 <label for="since">Days since last activity (30 if none)</label><input id="since" required type="number" min="0" max="30" step="any" value="7">

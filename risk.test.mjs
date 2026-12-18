@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {parseModel, score} from './risk.mjs';
 
 // Arithmetic and input-validation fixture, never a reported or deployed fit.
-const artifact = {artifact_version:1, observation_days:30, target_days:90, train_n:100, test_n:40,
- source:'https://doi.org/10.6084/m9.figshare.28114247.v2', intercept:-1,
+const artifact = {artifact_version:2, observation_days:30, target_days:90, train_n:100, test_n:40,
+ source:{doi:'https://doi.org/10.6084/m9.figshare.28114247.v2',release_version:2,audit_id:'fixture',
+  review_record:'Synthetic test only',outcomes_observed_through_utc:'2024-01-01T00:00:00Z',
+  sha256:Object.fromEntries(['archive','subscriptions','activity','coverage'].map(key=>[key,'a'.repeat(64)]))}, intercept:-1,
  holdout:{average_precision:.4,prevalence_baseline_ap:.3,roc_auc:.65,brier:.2,constant_training_rate_brier:.23},
  features:[{name:'logs_30d',mean:3,scale:2,coefficient:-.2},{name:'active_days_30d',mean:2,scale:1,coefficient:-.3},{name:'days_since_last_log',mean:10,scale:5,coefficient:.1}]};
 test('log-odds contributions reproduce score at reference and changed input', () => {
@@ -16,6 +18,8 @@ test('log-odds contributions reproduce score at reference and changed input', ()
 test('malformed or incomplete artifact does not unlock scoring', () => {
  assert.throws(()=>parseModel({...artifact, features:[]}));
  assert.throws(()=>parseModel({...artifact, source:'https://example.com/'}));
+ assert.throws(()=>parseModel({...artifact, artifact_version:1}));
+ assert.throws(()=>parseModel({...artifact, source:{...artifact.source,sha256:{...artifact.source.sha256,coverage:'missing'}}}));
  assert.throws(()=>parseModel({...artifact, holdout:{...artifact.holdout, brier:2}}));
  assert.throws(()=>parseModel({...artifact, features:artifact.features.map(f=>({...f,mean:Infinity}))}));
 });

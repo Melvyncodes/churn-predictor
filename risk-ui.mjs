@@ -1,4 +1,4 @@
-import {parseModel, score} from './risk.mjs';
+import {parseModel, score} from './risk.mjs?v=2';
 const el = id => document.getElementById(id);
 let model;
 let selected = 0;

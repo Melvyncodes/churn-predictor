@@ -1,5 +1,9 @@
 """Fixtures test the pipeline only; they are not evidence of model quality."""
 import unittest
+import hashlib
+import io
+from unittest.mock import Mock
+from provenance import AUDITED_RELEASES, FILE_ROLES, GRYZZLY_V2, verify_release
 import numpy as np
 import pandas as pd
 from train_churn import frame, analyze
@@ -23,9 +27,14 @@ class ChurnTests(unittest.TestCase):
             ["churn", "2022-12-29", "2023-01-15"],
             ["churn", "2023-01-31", "2023-01-31"],
         ], columns=["account_id", "activity_at", "logged_at"])
+        self.cov = pd.DataFrame({
+            "account_id": ["churn", "active", "expired"],
+            "observed_from": ["2023-01-01"] * 3,
+            "observed_until_exclusive": ["2023-01-31"] * 3,
+        })
 
     def test_point_in_time_inputs_and_followup(self):
-        rows, stats = frame(self.sub, self.use, dt("2025-01-01"))
+        rows, stats = frame(self.sub, self.use, self.cov, dt("2025-01-01"))
         rows = rows.set_index("account_id")
         self.assertEqual(set(rows.index), {"churn", "active", "expired"})
         self.assertEqual(rows.loc["churn", "logs_30d"], 1)
@@ -39,16 +48,48 @@ class ChurnTests(unittest.TestCase):
 
     def test_duplicate_accounts_rejected(self):
         with self.assertRaisesRegex(ValueError, "unambiguous"):
-            frame(pd.concat([self.sub, self.sub]), self.use, dt("2025-01-01"))
+            frame(pd.concat([self.sub, self.sub]), self.use, self.cov, dt("2025-01-01"))
 
     def test_malformed_timestamp_rejected(self):
         self.sub.loc[0, "disabled_at"] = "unknown"
         with self.assertRaisesRegex(ValueError, "disabled_at"):
-            frame(self.sub, self.use, dt("2025-01-01"))
+            frame(self.sub, self.use, self.cov, dt("2025-01-01"))
 
     def test_missing_usage_rejected(self):
         with self.assertRaisesRegex(ValueError, "No usable"):
-            frame(self.sub, self.use.iloc[0:0], dt("2025-01-01"))
+            frame(self.sub, self.use.iloc[0:0], self.cov, dt("2025-01-01"))
+
+    def test_missing_or_partial_capture_does_not_become_zero_usage(self):
+        self.cov = self.cov.loc[self.cov.account_id != "active"].copy()
+        self.cov.loc[self.cov.account_id == "expired", "observed_until_exclusive"] = "2023-01-30"
+        rows, stats = frame(self.sub, self.use, self.cov, dt("2025-01-01"))
+        self.assertEqual(list(rows.account_id), ["churn"])
+        self.assertEqual(stats["excluded_for_unknown_or_partial_activity_coverage"], 2)
+        self.assertEqual(stats["confirmed_zero_activity_accounts"], 0)
+
+    def test_malformed_coverage_rejected(self):
+        with self.assertRaisesRegex(ValueError, "continuous"):
+            frame(self.sub, self.use, pd.concat([self.cov, self.cov]), dt("2025-01-01"))
+        self.cov.loc[0, "observed_until_exclusive"] = "2022-12-31"
+        with self.assertRaisesRegex(ValueError, "nonempty"):
+            frame(self.sub, self.use, self.cov, dt("2025-01-01"))
+
+    def test_unreviewed_source_rejected(self):
+        with self.assertRaisesRegex(ValueError, "reviewed Gryzzly release"):
+            verify_release("operator-asserted", {}, AUDITED_RELEASES)
+
+    def test_review_binds_all_input_digests(self):
+        approved = {"fixture": {
+            "doi": GRYZZLY_V2, "release_version": 2, "review_record": "Synthetic test only",
+            "outcomes_observed_through_utc": "2024-01-01T00:00:00Z",
+            "sha256": {role: hashlib.sha256(role.encode()).hexdigest() for role in FILE_ROLES},
+        }}
+        paths = {role: Mock(open=Mock(return_value=io.BytesIO(role.encode()))) for role in FILE_ROLES}
+        self.assertEqual(verify_release("fixture", paths, approved)["audit_id"], "fixture")
+        paths = {role: Mock(open=Mock(return_value=io.BytesIO(role.encode()))) for role in FILE_ROLES}
+        paths["activity"].open.return_value = io.BytesIO(b"tampered activity")
+        with self.assertRaisesRegex(ValueError, "activity does not match"):
+            verify_release("fixture", paths, approved)
 
     def test_fit_and_holdout_embargo(self):
         rows = []
