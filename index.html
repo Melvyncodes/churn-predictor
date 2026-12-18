@@ -1,38 +1,30 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Renewal Notebook</title>
-  <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>
-</head>
-<body>
-  <main>
-    <header><h1>Renewal Notebook</h1><p>Compare an account with nine fictional customers.</p></header>
-    <div class="workbench">
-      <form>
-        <h2>Account activity</h2>
-        <label for="scenario">Load an example</label>
-        <select id="scenario">
-          <option value="">Choose a profile</option>
-          <option value="1,5">Regular visitor</option>
-          <option value="14,2">Occasional visitor</option>
-          <option value="28,0">Inactive account</option>
-        </select>
-        <label for="idle">Days since last visit</label><input id="idle" name="first" type="number" min="0" max="30" required value="14">
-        <label for="visits">Weekly visits</label><input id="visits" name="second" type="number" min="0" max="7" required value="2">
-        <button>Compare activity</button>
-      </form>
-      <section class="analysis" aria-labelledby="score-title">
-        <h2 id="score-title">Cancellation share</h2>
-        <output aria-live="polite"></output>
-        <div id="details">
-          <div id="tally" class="tally" aria-hidden="true"></div>
-          <h3>Three nearest accounts</h3>
-          <table><thead><tr><th>Days away</th><th>Visits / week</th><th>Outcome</th></tr></thead><tbody id="matches"></tbody></table>
-        </div>
-        <p class="note">The percentage describes these fictional neighbors. The model has no measured accuracy on real accounts.</p>
-      </section>
-    </div>
-  </main>
-</body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renewal Notebook · SaaS churn workbench</title>
+<link rel="stylesheet" href="./workbench.css">
+<script type="module" src="./risk-ui.mjs"></script>
+<main>
+<header><p class="label">RETENTION STUDY · 01</p><h1>Renewal Notebook</h1>
+<p>If an account is still subscribed after its first 30 days, how much does its early activity tell us about churn over the next 90?</p></header>
+<section aria-labelledby="state" class="card">
+<h2 id="state">Bring a trained model</h2>
+<p>No fitted SaaS model is shipped here. The authors’ <a href="https://doi.org/10.6084/m9.figshare.28114247.v2">Gryzzly dataset</a> is publicly documented, but its underlying file download was not accessible from the build environment. No fictional data is substituted.</p>
+<p><a href="https://github.com/Melvyncodes/churn-predictor#train-on-source-data">View the runnable training pipeline</a>, then load its exported model file below. The browser reads the file locally; nothing is uploaded.</p>
+<label for="artifact">Model artifact (.json)</label><input id="artifact" type="file" accept=".json,application/json">
+<p id="status" role="status">No trained artifact loaded.</p><p id="report"></p>
+</section>
+<section aria-labelledby="example" class="card">
+<h2 id="example">Score an example</h2>
+<form id="form"><fieldset id="panel" disabled>
+<legend>First 30 days of activity</legend>
+<label for="logs">Activity records</label><input id="logs" required type="number" min="0" max="1000000" step="1" value="8">
+<label for="days">Active observation days</label><input id="days" required type="number" min="0" max="30" step="1" value="5">
+<label for="since">Days since last activity (30 if none)</label><input id="since" required type="number" min="0" max="30" step="any" value="7">
+<button type="submit">Estimate churn and explain</button>
+</fieldset></form>
+<p id="result" role="status"></p><ul id="terms"></ul>
+</section>
+</main>
 </html>

@@ -1,18 +1,42 @@
 # Renewal Notebook
 
-This teaching model compares your inputs with nine invented accounts. It shows the cancellation share among the three closest examples. It has no measured accuracy on real customers.
+A point-in-time SaaS churn workbench. [Open the demo](https://melvyncodes.github.io/churn-predictor/). It requires a locally trained artifact and does not send files or predictions anywhere. **No real-data fit or benchmark is currently shipped.** The prior fictional nearest-neighbor example has been retired as the landing page; its source remains in Git history.
 
-Run `python -m http.server 8000` in this directory and open http://localhost:8000/.
-Select the Occasional visitor profile or enter 14 for days since last visit and 2 for weekly visits, then choose **Compare activity**. Expect two cancellations among three neighbors (67%). The comparison table shows the three accounts and their outcomes.
+## Source and status
 
-The form in index.html feeds app.mjs, which calls compareAccounts in model.mjs.
-All calculations run in browser memory. Refreshing restores the defaults.
-No account, API key or database is needed.
+[Levy Abitbol and Arod’s Gryzzly Dataset, v2](https://doi.org/10.6084/m9.figshare.28114247.v2) (CC BY 4.0) is derived from a time-tracking SaaS. The [data descriptor](https://www.nature.com/articles/s41597-025-04903-2) documents subscription/churn dates and time declarations. The repository listing was verified, but downloading the underlying archive failed from the build environment. No scores, raw rows, or replacement data were inferred or published.
 
-Run `node --test` with Node 22 or later to check the example, boundaries and invalid inputs.
+## Train on source data
 
+Obtain the archive from the authors, note the version and file hashes, and prepare these **local** extracts after validating keys and semantics against the actual export:
 
+| CSV | Required fields | Preparation |
+| --- | --- | --- |
+| Subscriptions | `account_id,subscribed_at,disabled_at` | One initial paid subscription per stable company key. Verify which source records represent paid start and real cancellation; remove freemium and resolve reactivations/ambiguous episodes before import. Leave known not-yet-disabled blank. |
+| Activity | `account_id,activity_at,logged_at` | Attribute each time declaration to the corresponding company using proven source relationships. Use the activity timestamp and when the platform first recorded it. Verify complete activity observation across the modeled cohort; no event and unknown coverage are not the same. |
 
-## Design reference
+Keep original data, normalized extracts and artifacts under `data/` or outside Git. Do not republish raw account data, identifiers, or precise per-company timelines in a demo. A record with a future outcome does not tell the model anything about that account’s features.
 
-[Churn Predictor](https://github.com/algoarchemist/churn-predictor) informed the profile-to-risk workflow. This notebook uses a three-account comparison table with fictional observations.
+```sh
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+python train_churn.py --subscriptions data/subscriptions-normalized.csv \
+  --activity data/activity-normalized.csv \
+  --observed-through VERIFIED_UTC_DATE --test-start PREDECLARED_UTC_DATE \
+  --out local-model.json
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Use the UTC date of **known complete** outcome visibility, not the timestamp of the newest activity; choose the holdout start before looking at labels. Open the workbench and select `local-model.json`. Its reported metrics are imported from the artifact, not independently certified by the browser.
+
+## Evaluation and explanation
+
+- First 30 days are the observation window. Accounts that already churned by that point are outside scope. The label is disabled in the following 90 days; insufficiently observed labels are excluded.
+- Use only activity that happened **and was known** before the scoring date. Exact duplicate account/timestamp pairs are collapsed. Standardization and logistic regression are fitted on earlier cohorts, with a 90-day embargo so outcomes resolve before the later test.
+- Report average precision alongside prevalence, ROC AUC, Brier loss vs. a constant training churn-rate baseline, and precision at an alert threshold set from the training score distribution. Failed validation or insufficient classes stops training rather than inventing a metric.
+- The browser explains each standardized feature’s contribution to the model’s log odds relative to the centering point. It does not explain causes of churn. Check stability, calibration, and coverage before business use.
+
+## Tests
+
+Run `python -m unittest -v test_train_churn` and `node --test risk.test.mjs`. Test fixtures validate date filters, label maturity, time embargo, artifact shape and scoring, not real-world predictive performance.
