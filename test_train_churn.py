@@ -3,7 +3,7 @@ import unittest
 import hashlib
 import io
 from unittest.mock import Mock
-from provenance import AUDITED_RELEASES, FILE_ROLES, GRYZZLY_V2, verify_release
+from provenance import FILE_ROLES, GRYZZLY_V2, verify_release
 import numpy as np
 import pandas as pd
 from train_churn import frame, analyze
@@ -76,7 +76,7 @@ class ChurnTests(unittest.TestCase):
 
     def test_unreviewed_source_rejected(self):
         with self.assertRaisesRegex(ValueError, "reviewed Gryzzly release"):
-            verify_release("operator-asserted", {}, AUDITED_RELEASES)
+            verify_release("operator-asserted", {}, {})
 
     def test_review_binds_all_input_digests(self):
         approved = {"fixture": {

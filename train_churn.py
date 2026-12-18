@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import json
 
-from provenance import AUDITED_RELEASES, verify_release
+from provenance import load_reviewed_releases, verify_release
 
 import numpy as np
 import pandas as pd
@@ -167,7 +167,7 @@ if __name__ == "__main__":
         source = verify_release(cfg.audit_id, {
             "archive": cfg.archive, "subscriptions": cfg.subscriptions,
             "activity": cfg.activity, "coverage": cfg.coverage,
-        }, AUDITED_RELEASES)
+        }, load_reviewed_releases())
     except (ValueError, OSError) as exc:
         p.error(str(exc))
     if cutoff > pd.Timestamp(source["outcomes_observed_through_utc"]):

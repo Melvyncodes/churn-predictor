@@ -1,6 +1,8 @@
 """Binding inputs to reviewed release records is not third-party certification."""
 from datetime import datetime, timezone
 import hashlib
+import json
+from pathlib import Path
 import re
 
 GRYZZLY_V2 = "https://doi.org/10.6084/m9.figshare.28114247.v2"
@@ -9,7 +11,8 @@ FILE_ROLES = {"archive", "subscriptions", "activity", "coverage"}
 # Intentionally empty until the official package and reproducible normalization
 # have been reviewed, including full first-month capture and outcome visibility.
 # Never add a record based solely on an operator's supplied labels or checksums.
-AUDITED_RELEASES = {}
+def load_reviewed_releases():
+    return json.loads(Path(__file__).with_name("audited-releases.json").read_text(encoding="utf-8"))
 
 
 def verify_release(audit_id, paths, reviewed):

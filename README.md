@@ -8,7 +8,7 @@ A point-in-time SaaS churn workbench. [Open the demo](https://melvyncodes.github
 
 ## Train on source data
 
-Fitting is intentionally gated: there is **no audited Gryzzly release configured yet**. A supplied filename, DOI, or ad hoc checksum cannot label arbitrary data as Gryzzly. After obtaining the authentic official v2 archive, review its source, SHA-256, exact raw-file hashes, join keys, paid-subscription semantics, and audited observation coverage. Record the deterministic extraction recipe and rationale (including the confirmed UTC outcome cutoff) in a reviewed change, then register its audit ID, review reference, release version, DOI, outcome cutoff, and SHA-256 of the original archive and all three private extracts in `provenance.py`. An operator cannot register an audit by passing metadata at runtime. The digests bind this workflow to the checked-in review; they are not independent certification of the published dataset.
+Fitting is intentionally gated: there is **no audited Gryzzly release configured yet**. A supplied filename, DOI, or ad hoc checksum cannot label arbitrary data as Gryzzly. After obtaining the authentic official v2 archive, review its source, SHA-256, exact raw-file hashes, join keys, paid-subscription semantics, and audited observation coverage. Record the deterministic extraction recipe and rationale (including the confirmed UTC outcome cutoff) in a reviewed change, then register its audit ID, review reference, release version, DOI, outcome cutoff, and SHA-256 of the original archive and all three private extracts in `audited-releases.json`. An operator cannot register an audit by passing metadata at runtime. The digests bind this workflow to the checked-in review; they are not independent certification of the published dataset.
 
 Prepare these **local** extracts after validating keys and semantics against the actual export:
 
@@ -32,7 +32,7 @@ python train_churn.py --audit-id REVIEWED_RELEASE_ID --archive data/gryzzly-v2.z
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Use the UTC date of **known complete** outcome visibility, not the timestamp of the newest activity; choose the holdout start before looking at labels. Open the workbench and select `local-model.json`. Its source information and metrics are imported from the artifact, not independently certified by the browser. Files using the old provenance-free format are not accepted.
+Use the UTC date of **known complete** outcome visibility, not the timestamp of the newest activity; choose the holdout start before looking at labels. Open the workbench and select `local-model.json`. The workbench checks artifact source metadata against the same reviewed release list as the trainer. Its metrics are imported from the artifact, not independently verified by the browser. Files using the old provenance-free format are not accepted.
 
 ## Evaluation and explanation
 

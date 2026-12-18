@@ -7,10 +7,18 @@ const sourceOkay = s => s?.doi === 'https://doi.org/10.6084/m9.figshare.28114247
   typeof s.outcomes_observed_through_utc === 'string' &&
   Number.isFinite(Date.parse(s.outcomes_observed_through_utc)) &&
   s.sha256 && roles.every(role => typeof s.sha256[role] === 'string' && s.sha256[role].length === 64 && sha.test(s.sha256[role]));
-export function parseModel(raw) {
+const matchesReview = (source, registry) => {
+  const record = registry && Object.hasOwn(registry, source.audit_id) ? registry[source.audit_id] : null;
+  return sourceOkay({...record, audit_id: source.audit_id}) &&
+    record.doi === source.doi && record.release_version === source.release_version &&
+    record.review_record === source.review_record &&
+    Date.parse(record.outcomes_observed_through_utc) === Date.parse(source.outcomes_observed_through_utc) &&
+    roles.every(role => record.sha256[role] === source.sha256[role]);
+};
+export function parseModel(raw, reviewed) {
   const expected = Object.keys(names);
   if (raw?.artifact_version !== 2 || raw.observation_days !== 30 || raw.target_days !== 90 ||
-      !sourceOkay(raw.source) ||
+      !sourceOkay(raw.source) || !matchesReview(raw.source, reviewed) ||
       !Number.isFinite(raw.intercept) || Math.abs(raw.intercept) > 100 ||
       !Number.isInteger(raw.train_n) || !Number.isInteger(raw.test_n) ||
       raw.train_n < 30 || raw.test_n < 30 || !Array.isArray(raw.features) ||
