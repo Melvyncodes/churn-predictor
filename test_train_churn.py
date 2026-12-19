@@ -46,6 +46,17 @@ class ChurnTests(unittest.TestCase):
         self.assertEqual(stats["inactive_by_landmark"], 1)
         self.assertEqual(stats["unmatured_among_landmark_accounts"], 1)
 
+    def test_activity_at_subscription_start_is_included(self):
+        events = pd.DataFrame([
+            ["churn", "2023-01-01T00:00:00Z", "2023-01-01T00:00:00Z"],
+            ["churn", "2023-01-01T00:00:00Z", "2023-01-01T00:01:00Z"],
+        ], columns=self.use.columns)
+        for count in (1, 2):
+            with self.subTest(count=count):
+                rows, _ = frame(self.sub, events.iloc[:count], self.cov, dt("2025-01-01"))
+                r = rows.set_index("account_id").loc["churn"]
+                self.assertEqual((r.logs_30d, r.active_days_30d, r.days_since_last_log), (count, 1, 30))
+
     def test_duplicate_accounts_rejected(self):
         with self.assertRaisesRegex(ValueError, "unambiguous"):
             frame(pd.concat([self.sub, self.sub]), self.use, self.cov, dt("2025-01-01"))

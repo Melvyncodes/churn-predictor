@@ -27,7 +27,7 @@ test('malformed or incomplete artifact does not unlock scoring', () => {
 });
 test('reject impossible activity combinations and accept zero activity', () => {
  const m=parse(artifact);
- for(const x of [[1,2,10],[1,0,10],[0,0,29],[2,1,30],[1,1,-1],[2.1,1,10]]) {
+ for(const x of [[1,2,10],[1,0,10],[0,0,29],[2,2,30],[1,1,-1],[2.1,1,10]]) {
   assert.throws(()=>score(m,{logs_30d:x[0],active_days_30d:x[1],days_since_last_log:x[2]}));
  }
  assert.ok(Number.isFinite(score(m,{logs_30d:0,active_days_30d:0,days_since_last_log:30}).probability));
@@ -38,4 +38,13 @@ test('source metadata must match a reviewed record; a DOI and plausible hashes a
  assert.throws(()=>parse({...artifact, source:{...artifact.source, audit_id:'unreviewed'}}));
  assert.throws(()=>parse({...artifact, source:{...artifact.source, sha256:{...artifact.source.sha256, activity:'b'.repeat(64)}}}));
  assert.throws(()=>parse({...artifact, source:{...artifact.source, outcomes_observed_through_utc:'2025-01-01T00:00:00Z'}}));
+});
+
+test('scores first-instant activity emitted by the trainer at 30 days', () => {
+ const model = parse(artifact);
+ for (const count of [1, 2]) {
+  assert.ok(Number.isFinite(score(model, {
+   logs_30d:count, active_days_30d:1, days_since_last_log:30
+  }).probability));
+ }
 });
