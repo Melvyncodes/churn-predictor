@@ -12,3 +12,13 @@ input{font:inherit;max-width:100%;padding:.4rem;border:1px solid #836e81;border-
 button{display:block;font:inherit;margin:1rem 0 .25rem;background:var(--accent);color:white;border:0;border-radius:.4rem;padding:.55rem .9rem}
 fieldset[disabled]{opacity:.66}
 :focus-visible{outline:3px solid #8c4090;outline-offset:3px}
+
+
+/* Add a standalone observed churn calculator alongside the model importer */
+#cohort{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}#cohort output{grid-column:1/-1;font-weight:650}#cohort input{display:block;width:100%}#panel{min-width:0}#status,#result{overflow-wrap:anywhere}#terms li{padding:.5rem 0;border-bottom:1px solid #cbc5bc}
+:where(h1,h2,h3){text-wrap:balance}
+:where(button,summary,a,input,textarea,select):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+:where(button,select,summary){cursor:pointer}
+:where(button:disabled,select:disabled){cursor:default}
+@media(max-width:40rem){main,fieldset,section,article,form,form>*{min-width:0}h1,h2,h3,p,li,dd{overflow-wrap:anywhere}input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px;max-width:100%}button,summary{min-height:44px}}
+@media(prefers-reduced-motion:no-preference){button:not(:disabled){transition:filter .16s ease,box-shadow .16s ease}button:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 2px 7px #0002}}

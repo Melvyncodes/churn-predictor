@@ -44,3 +44,19 @@ el('form').addEventListener('submit', event => {
     el('result').textContent = error.message;
   }
 });
+
+// The observed rate is descriptive and does not require a trained model.
+const cohort=document.createElement('section');
+cohort.className='card';
+cohort.innerHTML='<h2>Observed churn</h2><p>Enter counts for a single period. Exclude new signups. This measures actual cancellations and does not predict future risk.</p><form id="cohort"><label>Subscribers at start<input name="initial" type="number" min="1" max="1000000000" required></label><label>Of those, cancellations<input name="lost" type="number" min="0" required></label><output aria-live="polite"></output></form>';
+el('artifact').closest('section').before(cohort);
+const counts=cohort.querySelector('form');
+counts.onsubmit=event=>event.preventDefault();
+counts.oninput=()=>{
+ const initial=counts.initial.valueAsNumber, lost=counts.lost.valueAsNumber;
+ counts.lost.max=counts.initial.value;
+ const rate=100*lost/initial;
+ cohort.querySelector('output').textContent=counts.matches(':valid')?
+   rate.toFixed(2)+'% churn · '+(initial-lost).toLocaleString()+' retained':
+   lost>initial?'Cancellations cannot exceed starting subscribers.':'Enter whole counts, starting with at least one subscriber.';
+};
