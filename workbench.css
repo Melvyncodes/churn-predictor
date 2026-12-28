@@ -1,21 +1,21 @@
 *{box-sizing:border-box}
-:root{color-scheme:light;font:1rem/1.6 system-ui,sans-serif;background:#F7F5EF;color:#202B20;--accent:#202B20;--line:#C7CEBD}
+:root{color-scheme:light;font:1rem/1.6 system-ui,sans-serif;background:#EDF6F0;color:#083A2D;--accent:#06543E;--line:#C1DCCE}
 main{width:min(56rem,calc(100% - 2rem));margin:0 auto;padding:2rem 0}
 header{max-width:42rem}
 h1{font:clamp(2.5rem,9vw,4.5rem)/1 Georgia,serif;margin:.1em 0}
 h2{margin-top:0}
 .label{font-weight:700;font-size:.75rem;letter-spacing:.12em}
 a{color:var(--accent);text-underline-offset:.15em}
-.card{margin:1rem 0;padding:1rem 1.25rem;border:1px solid var(--line);border-radius:.7rem;background:#FFFDF8}
+.card{margin:1rem 0;padding:1rem 1.25rem;border:1px solid var(--line);border-radius:.7rem;background:white}
 label{display:block;font-weight:650;margin-top:.8rem}
-input{font:inherit;max-width:100%;padding:.4rem;border:1px solid #6A795D;border-radius:.35rem}
-button{display:block;font:inherit;margin:1rem 0 .25rem;background:var(--accent);color:#FFFDF8;border:0;border-radius:.4rem;padding:.55rem .9rem}
+input{font:inherit;max-width:100%;padding:.4rem;border:1px solid #3D6457;border-radius:.35rem}
+button{display:block;font:inherit;margin:1rem 0 .25rem;background:var(--accent);color:white;border:0;border-radius:.4rem;padding:.55rem .9rem}
 fieldset[disabled]{opacity:.66}
-:focus-visible{outline:3px solid #A52A1C;outline-offset:3px}
+:focus-visible{outline:3px solid #3D6457;outline-offset:3px}
 
 
 /* Add a standalone observed churn calculator alongside the model importer */
-#cohort{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}#cohort output{grid-column:1/-1;font-weight:650}#cohort input{display:block;width:100%}#panel{min-width:0}#status,#result{overflow-wrap:anywhere}#terms li{padding:.5rem 0;border-bottom:1px solid #C7CEBD}
+#cohort{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}#cohort output{grid-column:1/-1;font-weight:650}#cohort input{display:block;width:100%}#panel{min-width:0}#status,#result{overflow-wrap:anywhere}#terms li{padding:.5rem 0;border-bottom:1px solid #C1DCCE}
 :where(h1,h2,h3){text-wrap:balance}
 :where(button,summary,a,input,textarea,select):focus-visible{outline:3px solid currentColor;outline-offset:3px}
 :where(button,select,summary){cursor:pointer}
@@ -23,13 +23,48 @@ fieldset[disabled]{opacity:.66}
 @media(max-width:40rem){main,fieldset,section,article,form,form>*{min-width:0}h1,h2,h3,p,li,dd{overflow-wrap:anywhere}input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px;max-width:100%}button,summary{min-height:44px}}
 @media(prefers-reduced-motion:no-preference){button:not(:disabled){transition:filter .16s ease,box-shadow .16s ease}button:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 2px 7px #0002}}
 
-/* Sage, off-white and tomato red */
-.card:has(#cohort){background:#9CAF88;color:#202B20;border-color:#9CAF88}
-#cohort input{background:#F7F5EF;color:#202B20}
-#cohort output{border-inline-start:4px solid #E8412C;padding-inline-start:.8rem}
-#status{color:#43543B}
-input::file-selector-button{background:#202B20;color:#F7F5EF;padding:.55rem .8rem;border:0;margin:.2rem .6rem .2rem 0}
-#panel:not(:disabled) button{background:#E8412C;color:#160D08}
+/* Forest and Mint */
 @media screen {
-  :is(button,a,select,input,textarea,summary):focus-visible { outline: 3px solid #202B20; outline-offset: 3px; box-shadow: 0 0 0 3px #FFFDF8; }
+:root {
+  --page:#EDF6F0; --card:#FFFFFF; --wash:#D3F2E1; --line:#C1DCCE;
+  --text:#083A2D; --quiet:#3D6457; --action:#06543E; --on:#FFFFFF;
+  --highlight:#81DFAC; --lift:0 12px 32px #1423350a;
+  color-scheme:light; accent-color:var(--action);
+}
+html,body{background:var(--page);color:var(--text)}
+:where(main) a{color:var(--action);text-underline-offset:.2em}
+button{border-radius:8px;cursor:pointer;background:var(--action);color:var(--on)}
+button:disabled{cursor:default;opacity:.65}
+input:where(:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file])),textarea,select{background-color:var(--card);color:var(--text);border:1px solid var(--quiet);border-radius:8px;max-width:100%}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+
+main>header{
+  display:block;max-width:none;
+  padding:clamp(1.5rem,3.5vw,2.8rem) 30% clamp(1.5rem,3.5vw,2.8rem) clamp(1.2rem,3vw,2.4rem);
+  background:#D3F2E1 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20150%22%3E%3Cg%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%22115%22%20cy%3D%2275%22%20r%3D%2228%22%20stroke%3D%22%23083A2D%22%20stroke-width%3D%2211%22%20fill%3D%22none%22%20stroke-dasharray%3D%22124%20400%22%20transform%3D%22rotate(46%20115%2075)%22%2F%3E%3Ccircle%20cx%3D%22115%22%20cy%3D%2275%22%20r%3D%2245%22%20stroke%3D%22%2306543E%22%20stroke-width%3D%2211%22%20fill%3D%22none%22%20stroke-dasharray%3D%22196%20400%22%20transform%3D%22rotate(106%20115%2075)%22%2F%3E%3Ccircle%20cx%3D%22115%22%20cy%3D%2275%22%20r%3D%2262%22%20stroke%3D%22%2381DFAC%22%20stroke-width%3D%2211%22%20fill%3D%22none%22%20stroke-dasharray%3D%22268%20400%22%20transform%3D%22rotate(166%20115%2075)%22%2F%3E%3Cpath%20d%3D%22M103%2074l10%2010%2020-25%22%20fill%3D%22none%22%20stroke%3D%22%23083A2D%22%20stroke-width%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") no-repeat right 3% center / min(26%,240px) auto;
+  color:#083A2D; border:0; border-radius:20px;margin-bottom:1.65rem;
+  
+}
+main>header h1{font-size:clamp(2rem,4.6vw,3.85rem);line-height:1.05;letter-spacing:-.045em;margin:.15em 0 .22em;color:#083A2D;overflow-wrap:anywhere;text-wrap:balance}
+main>header p{color:#3D6457;line-height:1.55;max-width:58ch;margin:.6em 0}
+
+@media(max-width:720px){
+  main>header{background-position:1.1rem 1rem;background-size:5.6rem auto;padding:5rem 1.1rem 1.25rem;margin-bottom:1rem}
+  main>header h1{font-size:clamp(1.85rem,8vw,2.6rem)}
+}
+.card{box-shadow:var(--lift);padding:clamp(1rem,3vw,2rem);border-radius:16px}
+.card:has(#cohort){background:var(--wash)}
+#cohort label{margin:0}
+#cohort input{background:white}
+#cohort output{color:var(--action);font-size:1.15rem}
+#panel{border:0;padding:0;margin:0}
+#panel:disabled{opacity:.78}
+#status{color:var(--action);font-weight:600}
+#artifact{width:100%}
+.workbench form{background:var(--action);color:white}
+.workbench form button{background:var(--wash);color:var(--text)}
+
+
+
 }
