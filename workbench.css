@@ -1,24 +1,35 @@
 *{box-sizing:border-box}
-:root{color-scheme:light;font:1rem/1.6 system-ui,sans-serif;background:#faf6ef;color:#282328;--accent:#46314d;--line:#b9a8b9}
+:root{color-scheme:light;font:1rem/1.6 system-ui,sans-serif;background:#F7F5EF;color:#202B20;--accent:#202B20;--line:#C7CEBD}
 main{width:min(56rem,calc(100% - 2rem));margin:0 auto;padding:2rem 0}
 header{max-width:42rem}
 h1{font:clamp(2.5rem,9vw,4.5rem)/1 Georgia,serif;margin:.1em 0}
 h2{margin-top:0}
 .label{font-weight:700;font-size:.75rem;letter-spacing:.12em}
 a{color:var(--accent);text-underline-offset:.15em}
-.card{margin:1rem 0;padding:1rem 1.25rem;border:1px solid var(--line);border-radius:.7rem;background:white}
+.card{margin:1rem 0;padding:1rem 1.25rem;border:1px solid var(--line);border-radius:.7rem;background:#FFFDF8}
 label{display:block;font-weight:650;margin-top:.8rem}
-input{font:inherit;max-width:100%;padding:.4rem;border:1px solid #836e81;border-radius:.35rem}
-button{display:block;font:inherit;margin:1rem 0 .25rem;background:var(--accent);color:white;border:0;border-radius:.4rem;padding:.55rem .9rem}
+input{font:inherit;max-width:100%;padding:.4rem;border:1px solid #6A795D;border-radius:.35rem}
+button{display:block;font:inherit;margin:1rem 0 .25rem;background:var(--accent);color:#FFFDF8;border:0;border-radius:.4rem;padding:.55rem .9rem}
 fieldset[disabled]{opacity:.66}
-:focus-visible{outline:3px solid #8c4090;outline-offset:3px}
+:focus-visible{outline:3px solid #A52A1C;outline-offset:3px}
 
 
 /* Add a standalone observed churn calculator alongside the model importer */
-#cohort{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}#cohort output{grid-column:1/-1;font-weight:650}#cohort input{display:block;width:100%}#panel{min-width:0}#status,#result{overflow-wrap:anywhere}#terms li{padding:.5rem 0;border-bottom:1px solid #cbc5bc}
+#cohort{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}#cohort output{grid-column:1/-1;font-weight:650}#cohort input{display:block;width:100%}#panel{min-width:0}#status,#result{overflow-wrap:anywhere}#terms li{padding:.5rem 0;border-bottom:1px solid #C7CEBD}
 :where(h1,h2,h3){text-wrap:balance}
 :where(button,summary,a,input,textarea,select):focus-visible{outline:3px solid currentColor;outline-offset:3px}
 :where(button,select,summary){cursor:pointer}
 :where(button:disabled,select:disabled){cursor:default}
 @media(max-width:40rem){main,fieldset,section,article,form,form>*{min-width:0}h1,h2,h3,p,li,dd{overflow-wrap:anywhere}input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px;max-width:100%}button,summary{min-height:44px}}
 @media(prefers-reduced-motion:no-preference){button:not(:disabled){transition:filter .16s ease,box-shadow .16s ease}button:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 2px 7px #0002}}
+
+/* Sage, off-white and tomato red */
+.card:has(#cohort){background:#9CAF88;color:#202B20;border-color:#9CAF88}
+#cohort input{background:#F7F5EF;color:#202B20}
+#cohort output{border-inline-start:4px solid #E8412C;padding-inline-start:.8rem}
+#status{color:#43543B}
+input::file-selector-button{background:#202B20;color:#F7F5EF;padding:.55rem .8rem;border:0;margin:.2rem .6rem .2rem 0}
+#panel:not(:disabled) button{background:#E8412C;color:#160D08}
+@media screen {
+  :is(button,a,select,input,textarea,summary):focus-visible { outline: 3px solid #202B20; outline-offset: 3px; box-shadow: 0 0 0 3px #FFFDF8; }
+}
